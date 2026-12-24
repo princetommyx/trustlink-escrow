@@ -216,4 +216,4 @@ if (failures === 0) {
 } else {
     console.error(`💥 VALIDATION FAILED WITH ${failures} FAILURE(S).`);
     process.exit(1);
-};
+}

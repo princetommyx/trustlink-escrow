@@ -6,9 +6,9 @@
  *   npm run dev            -> http://127.0.0.1:5500
  *   PORT=8080 npm run dev
  */
-const http = require('http');
-const fs = require('fs');
-const path = require('path');
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const PORT = Number(process.env.PORT) || 5500;
@@ -23,7 +23,7 @@ const TYPES = {
 function resolve(urlPath) {
     let p = decodeURIComponent(urlPath.split('?')[0]);
     if (p === '/') return '/pages/index.html';
-    const m = p.match(/^\/([a-z-]+)(\.html)?$/);
+    const m = /^\/([a-z-]+)(\.html)?$/.exec(p);
     if (m && fs.existsSync(path.join(ROOT, 'pages', m[1] + '.html'))) return '/pages/' + m[1] + '.html';
     return p;
 }
