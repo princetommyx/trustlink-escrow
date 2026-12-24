@@ -24,7 +24,7 @@ function resolve(urlPath) {
     let p = decodeURIComponent(urlPath.split('?')[0]);
     if (p === '/') return '/pages/index.html';
     const m = /^\/([a-z-]+)(\.html)?$/.exec(p);
-    if (m && fs.existsSync(path.join(ROOT, 'pages', m[1] + '.html'))) return '/pages/' + m[1] + '.html';
+    if (m && fs.readdirSync(path.join(ROOT, 'pages')).includes(m[1] + '.html')) return '/pages/' + m[1] + '.html';
     return p;
 }
 
